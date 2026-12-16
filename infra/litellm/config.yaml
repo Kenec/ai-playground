@@ -1,0 +1,57 @@
+# LiteLLM proxy configuration
+# Docs: https://docs.litellm.ai/docs/proxy/configs
+#
+# `model_name` is the alias clients send; `litellm_params.model` is the real provider/model.
+# Keys are read from the environment via `os.environ/<VAR>`.
+
+model_list:
+  # --- Anthropic ---
+  - model_name: claude-opus
+    litellm_params:
+      model: anthropic/claude-opus-5-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+
+  - model_name: claude-sonnet
+    litellm_params:
+      model: anthropic/claude-sonnet-5-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+
+  - model_name: claude-haiku
+    litellm_params:
+      model: anthropic/claude-haiku-5-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+
+  # Pass-through for any other Anthropic model, e.g. "anthropic/claude-fable-5-2"
+  - model_name: anthropic/*
+    litellm_params:
+      model: anthropic/*
+      api_key: os.environ/ANTHROPIC_API_KEY
+
+  # --- OpenAI ---
+  # Pass-through for any OpenAI model, e.g. "openai/gpt-4o-mini"
+  - model_name: openai/*
+    litellm_params:
+      model: openai/*
+      api_key: os.environ/OPENAI_API_KEY
+
+  # --- Ollama (local, free) ---
+  # "local" -> the model set by OLLAMA_MODEL in .env (pull it first: `make ollama-pull`)
+  - model_name: local
+    litellm_params:
+      model: os.environ/OLLAMA_CHAT_MODEL
+      api_base: os.environ/OLLAMA_API_BASE
+
+  # Any pulled Ollama model, e.g. "ollama/qwen2.5:7b"
+  - model_name: ollama/*
+    litellm_params:
+      model: ollama_chat/*
+      api_base: os.environ/OLLAMA_API_BASE
+
+litellm_settings:
+  drop_params: true   # silently drop params a provider doesn't support
+  num_retries: 2
+  request_timeout: 600
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL

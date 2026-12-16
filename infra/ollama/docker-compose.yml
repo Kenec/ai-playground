@@ -1,0 +1,19 @@
+# Ollama — run open-weight LLMs locally. LiteLLM reaches it at http://ollama:11434.
+# Note: on macOS, Docker has no GPU access, so models run on CPU. For Metal (GPU)
+# speed, install Ollama natively and set OLLAMA_API_BASE=http://host.docker.internal:11434 in .env.
+name: ai-playground
+
+services:
+  ollama:
+    image: ollama/ollama:${OLLAMA_VERSION:-latest}
+    container_name: ollama
+    ports:
+      - "${OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+    environment:
+      OLLAMA_KEEP_ALIVE: ${OLLAMA_KEEP_ALIVE:-10m}
+    restart: unless-stopped
+
+volumes:
+  ollama-models:
