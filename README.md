@@ -29,4 +29,7 @@ make litellm-chat MODEL=claude-sonnet  # needs Anthropic API credits
 
 `make clean` destroys everything (containers, database, downloaded models).
 
+Testing virtual keys (per-app API keys with budgets and rate limits) is covered in
+[infra/litellm/README.md](infra/litellm/README.md#virtual-keys).
+
 See [infra/litellm/README.md](infra/litellm/README.md) and [infra/ollama/README.md](infra/ollama/README.md) for details.
